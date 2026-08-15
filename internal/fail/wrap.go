@@ -1,6 +1,9 @@
 package fail
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 var ErrDenied = errors.New("denied")
 
@@ -9,7 +12,7 @@ func Wrap(op string, err error) error {
 	if err == nil {
 		return nil
 	}
-	return errors.New(op + ": " + err.Error())
+	return fmt.Errorf("%s: %w", op, err)
 }
 
 func IsDenied(err error) bool {
